@@ -1,0 +1,37 @@
+services:
+  auth-service:
+    container_name: auth-service
+    build: ./auth-service
+    ports:
+      - "8080:8080"
+    networks:
+      - internal-net
+    depends_on:
+      - db_auth_service
+    env_file:
+      - .env
+
+  data-service:
+    container_name: data-service
+    build: ./data-service
+    ports:
+      - "8081:8081"
+    networks:
+      - internal-net
+    env_file:
+      - .env
+
+  db_auth_service:
+    image: postgres:14
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: auth
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    networks:
+      - internal-net
+
+networks:
+  internal-net:
+    driver: bridge
